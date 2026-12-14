@@ -18,8 +18,6 @@
             justify-content: center;
             padding: 60px 20px 40px;
         }
-
-        /* 🎇 ГИРЛЯНДА СВЕРХУ */
         .garland {
             position: fixed;
             top: 0;
@@ -203,7 +201,7 @@
 </head>
 <body>
 
-<!-- гирлянда -->
+
 <div class="garland">
     <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
     <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
@@ -212,7 +210,7 @@
 </div>
 
 <h1>Project 920</h1>
-<div class="subtitle">Обратный отсчёт запущен</div>
+<div class="subtitle">The countdown has begun.</div>
 
 <div class="timer">
     <div class="block"><div class="number" id="days">00</div><div class="label">Дней</div></div>
@@ -236,11 +234,11 @@
 </div>
 
 <script>
-    const targetDate = new Date(2029, 4, 31, 0, 0, 0).getTime(); // 25 апреля 2027
+    const targetDate = new Date(2029, 4, 31, 0, 0, 0).getTime(); 
 
     function updateTimer() {
         let diff = targetDate - Date.now();
-        if (diff <= 0) { document.querySelector('.subtitle').textContent = 'Время пришло 🎯'; return; }
+        if (diff <= 0) { document.querySelector('.subtitle').textContent = 'The time has come 🎯'; return; }
         const d = Math.floor(diff / 864e5);
         const h = Math.floor(diff / 36e5) % 24;
         const m = Math.floor(diff / 6e4) % 60;
