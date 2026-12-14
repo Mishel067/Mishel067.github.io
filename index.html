@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Project 920</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 50%, #0d1b2a 100%);
+            font-family: 'Segoe UI', sans-serif;
+            color: #fff;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px 40px;
+        }
+
+        /* 🎇 ГИРЛЯНДА СВЕРХУ */
+        .garland {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 10px 0;
+            z-index: 100;
+            pointer-events: none;
+        }
+        .garland::before {
+            content: '';
+            position: absolute;
+            top: 18px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: radial-gradient(circle at center, #2a2a4a, transparent 70%);
+            box-shadow: 0 1px 2px rgba(255,255,255,0.08);
+        }
+        .bulb {
+            width: 14px;
+            height: 18px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: relative;
+            top: 10px;
+            animation: blink 1.6s ease-in-out infinite;
+        }
+        .bulb::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background: #555;
+            border-radius: 2px;
+        }
+        .bulb:nth-child(5n+1) { background: #ff3b5c; box-shadow: 0 0 18px #ff3b5c; animation-delay: 0s; }
+        .bulb:nth-child(5n+2) { background: #ffd93b; box-shadow: 0 0 18px #ffd93b; animation-delay: .3s; }
+        .bulb:nth-child(5n+3) { background: #3bff7a; box-shadow: 0 0 18px #3bff7a; animation-delay: .6s; }
+        .bulb:nth-child(5n+4) { background: #3bb6ff; box-shadow: 0 0 18px #3bb6ff; animation-delay: .9s; }
+        .bulb:nth-child(5n+5) { background: #c43bff; box-shadow: 0 0 18px #c43bff; animation-delay: 1.2s; }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; filter: brightness(1.3); }
+            50% { opacity: 0.25; filter: brightness(0.6); }
+        }
+
+        h1 {
+            font-size: 4rem;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #00d4ff, #ff00aa, #00d4ff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 3s linear infinite;
+            margin-bottom: 20px;
+        }
+        @keyframes shine { to { background-position: 200% center; } }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #8892b0;
+            margin-bottom: 50px;
+            letter-spacing: 4px;
+        }
+
+        .timer { display: flex; gap: 20px; z-index: 10; }
+        .block {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 30px 25px;
+            min-width: 130px;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(0, 212, 255, 0.15);
+            transition: transform 0.3s;
+        }
+        .block:hover { transform: translateY(-5px); box-shadow: 0 0 60px rgba(0, 212, 255, 0.3); }
+        .number {
+            font-size: 4rem;
+            font-weight: 700;
+            text-shadow: 0 0 20px #00d4ff, 0 0 40px #00d4ff;
+            font-variant-numeric: tabular-nums;
+        }
+        .label { font-size: 0.9rem; color: #8892b0; text-transform: uppercase; letter-spacing: 3px; margin-top: 10px; }
+
+        /* 🎄 ЁЛКА */
+        .tree {
+            position: relative;
+            margin-top: 55px;
+            width: 190px;
+            height: 240px;
+            z-index: 5;
+        }
+        .tier {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: solid transparent;
+            border-right: solid transparent;
+            border-bottom-style: solid;
+            filter: drop-shadow(0 0 12px rgba(59, 255, 122, 0.35));
+        }
+        .tier1 { top: 28px;   border-left-width: 45px; border-right-width: 45px; border-bottom-width: 62px;  border-bottom-color: #0c9a44; }
+        .tier2 { top: 78px;   border-left-width: 62px; border-right-width: 62px; border-bottom-width: 72px;  border-bottom-color: #0a8a3c; }
+        .tier3 { top: 138px;  border-left-width: 80px; border-right-width: 80px; border-bottom-width: 82px;  border-bottom-color: #087a34; }
+        .trunk {
+            position: absolute;
+            top: 218px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 26px;
+            background: #6b4226;
+            border-radius: 0 0 4px 4px;
+        }
+        .star {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 42px;
+            color: #ffd93b;
+            text-shadow: 0 0 15px #ffd93b, 0 0 35px #ff9d00;
+            animation: pulse 1.8s ease-in-out infinite;
+            z-index: 6;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: translateX(-50%) scale(1);   text-shadow: 0 0 15px #ffd93b, 0 0 35px #ff9d00; }
+            50%      { transform: translateX(-50%) scale(1.15); text-shadow: 0 0 25px #ffd93b, 0 0 60px #ff9d00; }
+        }
+
+        /* игрушки */
+        .orn {
+            position: absolute;
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            z-index: 7;
+            animation: glow 2s ease-in-out infinite;
+        }
+        .o1 { top: 60px;  left: 78px;  background: #ff3b5c; box-shadow: 0 0 10px #ff3b5c; }
+        .o2 { top: 95px;  left: 108px; background: #3bb6ff; box-shadow: 0 0 10px #3bb6ff; animation-delay: .4s; }
+        .o3 { top: 118px; left: 66px;  background: #ffd93b; box-shadow: 0 0 10px #ffd93b; animation-delay: .8s; }
+        .o4 { top: 158px; left: 92px;  background: #c43bff; box-shadow: 0 0 10px #c43bff; animation-delay: 1.2s; }
+        .o5 { top: 172px; left: 120px; background: #ff3b5c; box-shadow: 0 0 10px #ff3b5c; animation-delay: 1.6s; }
+        @keyframes glow { 0%,100% { filter: brightness(1); } 50% { filter: brightness(1.6); } }
+
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: #fff;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear infinite;
+            opacity: 0.8;
+            z-index: 50;
+        }
+        @keyframes fall {
+            0%   { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; letter-spacing: 4px; }
+            .timer { gap: 10px; flex-wrap: wrap; justify-content: center; }
+            .block { min-width: 70px; padding: 15px 10px; }
+            .number { font-size: 2rem; }
+            .label { font-size: 0.7rem; }
+            .tree { transform: scale(.8); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- гирлянда -->
+<div class="garland">
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+</div>
+
+<h1>Project 920</h1>
+<div class="subtitle">Обратный отсчёт запущен</div>
+
+<div class="timer">
+    <div class="block"><div class="number" id="days">00</div><div class="label">Дней</div></div>
+    <div class="block"><div class="number" id="hours">00</div><div class="label">Часов</div></div>
+    <div class="block"><div class="number" id="minutes">00</div><div class="label">Минут</div></div>
+    <div class="block"><div class="number" id="seconds">00</div><div class="label">Секунд</div></div>
+</div>
+
+<!-- ёлка -->
+<div class="tree">
+    <div class="star">★</div>
+    <div class="tier tier1"></div>
+    <div class="tier tier2"></div>
+    <div class="tier tier3"></div>
+    <div class="trunk"></div>
+    <div class="orn o1"></div>
+    <div class="orn o2"></div>
+    <div class="orn o3"></div>
+    <div class="orn o4"></div>
+    <div class="orn o5"></div>
+</div>
+
+<script>
+    const targetDate = new Date(2029, 4, 31, 0, 0, 0).getTime(); // 25 апреля 2027
+
+    function updateTimer() {
+        let diff = targetDate - Date.now();
+        if (diff <= 0) { document.querySelector('.subtitle').textContent = 'Время пришло 🎯'; return; }
+        const d = Math.floor(diff / 864e5);
+        const h = Math.floor(diff / 36e5) % 24;
+        const m = Math.floor(diff / 6e4) % 60;
+        const s = Math.floor(diff / 1e3) % 60;
+        document.getElementById('days').textContent = String(d).padStart(2, '0');
+        document.getElementById('hours').textContent = String(h).padStart(2, '0');
+        document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+        document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+    }
+    setInterval(updateTimer, 1000);
+    updateTimer();
+
+    const flakes = ['❄', '❅', '❆', '•'];
+    setInterval(() => {
+        const f = document.createElement('div');
+        f.className = 'snowflake';
+        f.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+        f.style.left = Math.random() * 100 + 'vw';
+        f.style.fontSize = (Math.random() * 20 + 10) + 'px';
+        f.style.opacity = Math.random() * 0.6 + 0.2;
+        f.style.animationDuration = (Math.random() * 5 + 5) + 's';
+        document.body.appendChild(f);
+        setTimeout(() => f.remove(), 10000);
+    }, 200);
+</script>
+
+</body>
+</html>
