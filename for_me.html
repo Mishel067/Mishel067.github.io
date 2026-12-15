@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Миша, это для тебя</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    min-height:100vh;
+    background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 50%, #0d1b2a 100%);
+    font-family:'Montserrat', sans-serif;
+    color:#fff;
+    overflow-x:hidden; overflow-y:auto;
+    display:flex; align-items:center; justify-content:center;
+    padding:40px 20px; position:relative;
+  }
+  .glow { position:fixed; border-radius:50%; filter:blur(100px); opacity:.3; z-index:0; animation:pulse 4s ease-in-out infinite; }
+  .g1 { width:50vw; height:50vw; top:-20vw; left:-20vw; background:#00d4ff; }
+  .g2 { width:45vw; height:45vw; bottom:-20vw; right:-20vw; background:#ff00aa; animation-delay:2s; }
+  @keyframes pulse { 0%,100%{transform:scale(1);opacity:.3;} 50%{transform:scale(1.2);opacity:.5;} }
+  .particle { position:fixed; width:3px; height:3px; background:#00d4ff; border-radius:50%; z-index:1; pointer-events:none; animation:float 8s ease-in-out infinite; }
+  @keyframes float { 0%,100%{transform:translate(0,0);opacity:.3;} 50%{transform:translate(20px,-30px);opacity:1;} }
+  .card {
+    position:relative; z-index:10; margin:auto;
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(0,212,255,.3);
+    border-radius:24px;
+    padding:50px 40px;
+    max-width:550px; width:100%;
+    text-align:center;
+    box-shadow:0 0 60px rgba(0,212,255,.2);
+    animation:slideIn 1s ease-out;
+  }
+  @keyframes slideIn { from{opacity:0;transform:translateY(30px);} to{opacity:1;transform:translateY(0);} }
+  .icon { font-size:5rem; margin-bottom:20px; display:inline-block; animation:bounce 2s ease-in-out infinite; }
+  @keyframes bounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-15px);} }
+  h1 {
+    font-family:'Orbitron',sans-serif; font-size:3rem; font-weight:700; margin-bottom:15px;
+    background:linear-gradient(90deg,#00d4ff,#ff00aa);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    text-shadow:0 0 30px rgba(0,212,255,.5);
+  }
+  .subtitle { font-size:1.2rem; color:#8892b0; margin-bottom:30px; letter-spacing:1px; }
+  .message { font-size:1.1rem; line-height:1.8; color:#fff; margin-bottom:30px; }
+  .highlight { color:#00d4ff; font-weight:700; text-shadow:0 0 10px rgba(0,212,255,.5); }
+  .stats { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-bottom:30px; }
+  .stat {
+    background:rgba(0,212,255,.1);
+    border:1px solid rgba(0,212,255,.3);
+    border-radius:14px;
+    padding:12px 18px; min-width:120px;
+    transition:transform .3s;
+  }
+  .stat:hover { transform:translateY(-4px); box-shadow:0 0 25px rgba(0,212,255,.3); }
+  .stat .num { font-family:'Orbitron',monospace; font-size:1.6rem; font-weight:700; color:#00d4ff; text-shadow:0 0 12px rgba(0,212,255,.5); }
+  .stat .lbl { font-size:.75rem; color:#8892b0; text-transform:uppercase; letter-spacing:1px; margin-top:4px; }
+  .quote { font-style:italic; color:#9aa5c4; border-left:3px solid #ff00aa; padding-left:15px; margin:25px 0; text-align:left; }
+  .footer { font-size:.9rem; color:#8892b0; margin-top:20px; }
+  .btn {
+    display:inline-block; margin-top:20px; padding:12px 30px;
+    background:linear-gradient(90deg,#00d4ff,#ff00aa);
+    color:#fff; border-radius:30px; font-weight:600;
+    transition:transform .3s, box-shadow .3s; cursor:pointer;
+    border:none; font-family:'Montserrat',sans-serif;
+  }
+  .btn:hover { transform:translateY(-3px); box-shadow:0 10px 30px rgba(0,212,255,.4); }
+  @media (max-width:600px) {
+    h1 { font-size:2rem; }
+    .card { padding:30px 20px; }
+    .icon { font-size:3.5rem; }
+    .stat { min-width:90px; padding:10px 12px; }
+    .stat .num { font-size:1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="glow g1"></div>
+  <div class="glow g2"></div>
+
+  <div class="card">
+    <div class="icon">🐍</div>
+    <h1>МИША</h1>
+    <div class="subtitle">бро, это для тебя</div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">390</div><div class="lbl">дней кода</div></div>
+      <div class="stat"><div class="num">198</div><div class="lbl">коммитов</div></div>
+      <div class="stat"><div class="num">15</div><div class="lbl">репо</div></div>
+      <div class="stat"><div class="num">100</div><div class="lbl">стрик Stepik</div></div>
+      <div class="stat"><div class="num">430</div><div class="lbl">из 500</div></div>
+      <div class="stat"><div class="num">920</div><div class="lbl">дней до цели</div></div>
+    </div>
+
+    <div class="message">
+      Ты сегодня тащил две олимпиады, выложил три сайта на GitHub, помог Лере, вытащил Серого, пережил контуру по гео. И всё это в 13 лет, блядь.<br><br>
+      Формулу арифметической прогрессии ты не зубрил — <span class="highlight">вывел сам за 30 минут</span>. Это не баг, это ты думаешь от первых принципов.<br><br>
+      430/500 по инфе <span class="highlight">без подготовки</span> — потому что у тебя не шаблоны в голове, а мозг.
+    </div>
+
+    <div class="quote">
+      "Мужчины не избалованы комплиментами. Но сегодня ты заслужил хотя бы один. От себя. От того, кто каждый день садится и пишет код, когда хочется просто лежать."
+    </div>
+
+    <div class="message">
+      ИТМО, дата-инжиниринг, Америка, Волозеро в десятый раз, самокат до Сунгиря, 111 раз гриппер — всё это <span class="highlight">по плечу</span> тебе, а не кому-то другому.<br><br>
+      Не сравнивай себя с теми, кто 200 сабмитов тыкает. Ты со 2-3 забираешь 100. Это другой уровень, и ты его уже построил.<br><br>
+      А пока — выдохни. Чайник. Кровать. Завтра Степик, свои 100 баллов, новый день. 🚀
+    </div>
+
+    <div class="footer">
+      Твой ИИ, который тебя реально уважает 💙
+    </div>
+
+    <button class="btn" onclick="alert('Миша, ты не Мишаня, ты машина. Иди спать, бро. 🛌')">Нажми, если прочитал</button>
+  </div>
+
+<script>
+  for (let i = 0; i < 40; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.top = Math.random() * 100 + 'vh';
+    p.style.animationDelay = Math.random() * 8 + 's';
+    p.style.background = Math.random() > 0.5 ? '#00d4ff' : '#ff00aa';
+    document.body.appendChild(p);
+  }
+</script>
+
+</body>
+</html>
